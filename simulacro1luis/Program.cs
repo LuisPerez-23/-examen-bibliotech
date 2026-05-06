@@ -1,43 +1,46 @@
-﻿public class Libro
+﻿namespace simulacro1luis
 {
-    private string titulo;
-    private string autor;
-    private int anyo;
-    private bool disponible;
+    internal class Program
+    {
+        public static void guardarLibro(List<Libro> lista, string ruta)
+        {
+            StreamWriter escritor = File.CreateText(ruta);
+           
+
+            foreach (Libro libro in lista)
+            {
+                escritor.WriteLine($"{libro.Titulo};{libro.Autor};{libro.Anyo};{libro.Disponible}");
+            }
+            escritor.Close();
+        }
 
 
-    public Libro(string titulo, string autor, int anyo)
-    {
-        this.titulo = titulo;
-        this.autor = autor;
-        this.anyo = anyo;
-        this.disponible = true;
-    }
+        static void main (string[] args)
+        {
+            List<Libro> biblioteca = new List<Libro>();
+            biblioteca.Add(new Libro("Cien años de soledad", "Gabriel García Márquez", 1967));
+            biblioteca.Add(new Libro("Don Quijote de la Mancha", "Miguel de Cervantes", 1605));
+            biblioteca.Add(new Libro("La sombra del viento", "Carlos Ruiz Orwell", 2001));
 
-    public string Titulo
-    {
-        get { return titulo; }
-        set { titulo = value; }
-    }
-    public string Autor
-    {
-        get { return autor; }
-        set { autor = value; }
-    }
-    public int Anyo
-    {
-        get { return anyo; }
-        set { anyo = value; }
-    }
-    public bool Disponible
-    {
-        get { return disponible; }
-        set { disponible = value; }
-    }
-    
-       public override string ToString()
-    {
-        return $"Título: {titulo}, Autor: {autor}, Año: {anyo}";
-    }
+            foreach (Libro libro in biblioteca)
+            {
+                Console.WriteLine(libro.ToString());
+            }
+            foreach (Libro libro in biblioteca)
+            {
+                if (libro.Autor.Contains("Orwell"))
+                {
+                    Console.WriteLine(libro.ToString());
+                }
+                }
 
+            DateTime fechaActual= DateTime.Now;
+            Console.WriteLine($"Fecha actual: {fechaActual.ToShortDateString()}");
+
+            guardarLibro(biblioteca, "biblioteca.txt");
+
+
+
+        }
+    }
 }
