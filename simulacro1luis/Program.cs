@@ -15,7 +15,7 @@
         }
 
 
-        static void main (string[] args)
+        static void Main (string[] args)
         {
             List<Libro> biblioteca = new List<Libro>();
             biblioteca.Add(new Libro("Cien años de soledad", "Gabriel García Márquez", 1967));
@@ -36,6 +36,10 @@
 
             DateTime fechaActual= DateTime.Now;
             Console.WriteLine($"Fecha actual: {fechaActual.ToShortDateString()}");
+
+            GestorBD baseDatos = new GestorBD();
+            baseDatos.InsertarLibro(new Libro("Cien sssssss de soledad", "Gabriel García Márquez", 1967));
+            List<Libro> librosBD = baseDatos.ObtenerLibros();
 
             guardarLibro(biblioteca, "biblioteca.txt");
 
